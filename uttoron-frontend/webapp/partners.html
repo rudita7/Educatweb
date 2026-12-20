@@ -4,202 +4,461 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uttoron — For partner organisations</title>
-    <meta name="description" content="Uttoron is a free online workplace-skills programme for young people in Bangladesh, running with AIM Initiative Foundation. How a pilot with your organisation works." />
+    <meta name="description" content="Uttoron is a free online workplace-skills programme for young people in Bangladesh, running with AIM Initiative Foundation. See the courses, how teacher feedback works, and how a pilot with your organisation runs." />
+    <meta property="og:title" content="Uttoron — For partner organisations" />
+    <meta property="og:description" content="Free workplace skills for students who can't reach a classroom. Typing, spreadsheets, data accuracy and presentations, with feedback from real teachers." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
-            --bg: #050505;
-            --bg-elev: #0d0d0e;
-            --ink: #F5F1E6;
-            --ink-dim: rgba(245, 241, 230, 0.72);
-            --ink-faint: rgba(245, 241, 230, 0.5);
-            --coral: #E6493C;
-            --coral-soft: #FF6B57;
-            --marigold: #E8A33D;
-            --teal: #2E7D5B;
-            --paper: #EFE7D6;
-            --paper-ink: #2a241a;
-            --line: rgba(255, 255, 255, 0.1);
-            --radius-lg: 22px;
-            --radius-md: 14px;
-            --font-display: 'Space Grotesk', sans-serif;
-            --font-serif: 'Instrument Serif', serif;
-            --font-body: 'Inter', sans-serif;
+            --night: #0f0d0b;
+            --night-2: #1a1612;
+            --paper: #f3ecdd;
+            --paper-2: #e9dfca;
+            --paper-line: #d8ccb2;
+            --ink: #231d15;
+            --ink-soft: #5c5141;
+            --cream: #f6f1e6;
+            --cream-soft: rgba(246, 241, 230, 0.74);
+            --coral: #d9452f;
+            --coral-dark: #b23622;
+            --marigold: #e3a13a;
+            --teal: #2e7d5b;
+            --stamp-blue: #2f5d8c;
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Inter', system-ui, sans-serif;
             --font-mono: 'IBM Plex Mono', monospace;
+            --radius: 18px;
         }
         html { scroll-behavior: smooth; }
-        body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-        h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.2; }
-        a { color: var(--marigold); }
-        .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+        body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+        .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); }
+        .dark .eyebrow { color: var(--marigold); }
+        section { padding: 96px 0; }
+        .section-head { max-width: 720px; margin-bottom: 44px; }
+        .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0 14px; }
+        .section-head p { color: var(--ink-soft); font-size: 1.08rem; }
+        .dark { background: var(--night); color: var(--cream); }
+        .dark .section-head p { color: var(--cream-soft); }
 
-        nav { position: sticky; top: 0; z-index: 10; background: rgba(5,5,5,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
-        .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--marigold), var(--coral)); color: #1a0f08; font-size: 1rem; }
-        .nav-link { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; }
-        .nav-link:hover { border-color: var(--marigold); }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: transform .15s ease, background .15s ease; }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--coral); color: #fff; }
+        .btn-primary:hover { background: var(--coral-dark); }
+        .btn-ghost { border: 1.5px solid rgba(246,241,230,0.35); color: var(--cream); }
+        .btn-ghost:hover { border-color: var(--marigold); }
+        .btn-ink { border: 1.5px solid var(--ink); color: var(--ink); }
 
-        header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
-        .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); }
-        .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 14px 0 18px; max-width: 760px; }
-        .hero h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--coral-soft); }
-        .lede { font-size: 1.12rem; color: var(--ink-dim); max-width: 680px; }
-        .partner-line { display: flex; align-items: center; gap: 14px; margin-top: 28px; color: var(--ink-dim); }
-        .partner-line img { height: 46px; width: auto; border-radius: 8px; background: #fff; padding: 4px; }
-        .partner-line strong { color: var(--ink); }
+        /* ---------- Nav ---------- */
+        nav { position: sticky; top: 0; z-index: 20; background: rgba(15,13,11,0.92); backdrop-filter: blur(10px); color: var(--cream); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+        .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--marigold); color: var(--night); font-size: 1.05rem; }
+        .nav-links { display: flex; gap: 26px; align-items: center; font-size: 0.93rem; }
+        .nav-links a { text-decoration: none; color: var(--cream-soft); }
+        .nav-links a:hover { color: var(--cream); }
+        .nav-links .btn { padding: 9px 18px; font-size: 0.9rem; color: #fff; }
+        @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
 
-        section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-        section h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 10px 0 14px; }
-        section > .wrap > p { color: var(--ink-dim); max-width: 700px; }
+        /* ---------- Hero ---------- */
+        .hero { padding: 84px 0 96px; position: relative; overflow: hidden; }
+        .hero::after { content: ""; position: absolute; right: -180px; top: -140px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(227,161,58,0.18), transparent 65%); pointer-events: none; }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+        .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); margin: 18px 0 22px; }
+        .hero h1 em { font-style: italic; font-weight: 500; color: var(--marigold); }
+        .hero .lede { font-size: 1.15rem; color: var(--cream-soft); max-width: 560px; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 
-        .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 26px; }
-        .fact { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
-        .fact .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--marigold); }
-        .fact p { color: var(--ink-dim); font-size: 0.95rem; }
+        /* Passport illustration */
+        .passport { position: relative; background: var(--paper); color: var(--ink); border-radius: 16px; padding: 28px 26px 24px; transform: rotate(-2.5deg); box-shadow: 0 30px 60px rgba(0,0,0,0.45), inset 0 0 0 1px var(--paper-line); max-width: 420px; justify-self: center; width: 100%; }
+        .passport::before { content: ""; position: absolute; inset: 10px; border: 1.5px dashed var(--paper-line); border-radius: 10px; pointer-events: none; }
+        .passport-top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+        .passport h3 { font-size: 1.5rem; margin: 10px 0 18px; }
+        .stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .stamp { aspect-ratio: 1.25; border: 2.5px solid currentColor; border-radius: 12px; display: grid; place-items: center; text-align: center; font-family: var(--font-mono); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px; position: relative; }
+        .stamp b { display: block; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0; text-transform: none; margin-bottom: 2px; }
+        .stamp:nth-child(1) { color: var(--teal); transform: rotate(-4deg); }
+        .stamp:nth-child(2) { color: var(--stamp-blue); transform: rotate(3deg); }
+        .stamp:nth-child(3) { color: var(--coral); transform: rotate(2deg); }
+        .stamp:nth-child(4) { color: #8a5a12; transform: rotate(-3deg); border-style: dashed; opacity: 0.85; }
+        .feedback-note { position: absolute; right: -26px; bottom: -34px; background: #fff7d9; color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; width: 200px; transform: rotate(4deg); box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
+        .feedback-note .who { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+        .tag { display: inline-block; font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; border: 1.5px solid; margin: 2px 2px 0 0; }
+        .tag.pos { border-color: var(--teal); color: #1d5a40; background: rgba(46,125,91,0.1); }
+        .tag.con { border-color: #b5651d; color: #7a420f; background: rgba(227,161,58,0.15); }
+        @media (max-width: 900px) { .feedback-note { right: 8px; } }
 
-        .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
-        .course { background: var(--paper); color: var(--paper-ink); border-radius: var(--radius-md); padding: 22px; }
-        .course .tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5a12; }
-        .course h3 { font-size: 1.15rem; margin: 6px 0 8px; }
-        .course p { font-size: 0.93rem; }
-        .course a { color: #8a2c1f; font-weight: 600; font-size: 0.9rem; }
+        /* ---------- Proof band ---------- */
+        .proof { background: var(--night-2); color: var(--cream); padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+        .proof-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px; align-items: center; }
+        .partner { display: flex; align-items: center; gap: 14px; }
+        .partner img { height: 54px; width: auto; border-radius: 10px; background: #fff; padding: 5px; }
+        .partner small { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cream-soft); }
+        .partner strong { font-size: 1.02rem; }
+        .stat .num { font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: var(--marigold); line-height: 1; }
+        .stat p { font-size: 0.9rem; color: var(--cream-soft); margin-top: 6px; }
+        @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr 1fr; } .partner { grid-column: 1 / -1; } }
 
-        .steps { list-style: none; counter-reset: step; margin-top: 26px; display: grid; gap: 14px; }
-        .steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 66px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); }
-        .steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
-        .steps h3 { font-size: 1.02rem; margin-bottom: 4px; }
-        .steps p { color: var(--ink-dim); font-size: 0.95rem; }
+        /* ---------- Story ---------- */
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .story-grid h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0 18px; }
+        .story-grid p { color: var(--ink-soft); font-size: 1.06rem; margin-bottom: 14px; }
+        .ticket { position: relative; background: #fffaf0; border-radius: 14px; padding: 26px 28px; max-width: 420px; justify-self: center; width: 100%; box-shadow: 0 20px 40px rgba(35,29,21,0.15); transform: rotate(1.5deg); }
+        .ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
+        .ticket::before { left: -13px; } .ticket::after { right: -13px; }
+        .ticket-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1.5px dashed var(--paper-line); padding-bottom: 12px; margin-bottom: 14px; }
+        .ticket-row { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 6px 0; }
+        .ticket-row span:last-child { font-family: var(--font-mono); font-weight: 600; }
+        .ticket-stamp { position: absolute; right: 26px; bottom: 22px; border: 3px solid var(--coral); color: var(--coral); font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 8px; transform: rotate(-12deg); opacity: 0.9; background: rgba(255,250,240,0.6); }
+        @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; gap: 40px; } }
 
-        .feedback-demo { margin-top: 26px; background: var(--paper); color: var(--paper-ink); border-radius: var(--radius-lg); padding: 24px; max-width: 640px; }
-        .feedback-demo .label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5a12; margin-bottom: 12px; }
-        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .chip { font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1.5px solid; }
-        .chip.pos { border-color: #2E7D5B; color: #1d5a40; background: rgba(46,125,91,0.08); }
-        .chip.con { border-color: #b5651d; color: #7a420f; background: rgba(232,163,61,0.12); }
-        .feedback-demo .note { margin-top: 14px; font-size: 0.9rem; color: #5b513f; }
+        /* ---------- Audience ---------- */
+        .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .aud { background: var(--night-2); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 28px; }
+        .aud .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; }
+        .aud h3 { font-size: 1.35rem; margin-bottom: 10px; }
+        .aud ul { list-style: none; display: grid; gap: 9px; color: var(--cream-soft); font-size: 0.96rem; }
+        .aud li { padding-left: 22px; position: relative; }
+        .aud li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 2px; background: var(--marigold); }
+        @media (max-width: 860px) { .audience { grid-template-columns: 1fr; } }
 
-        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; }
-        .box { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
-        .box h3 { font-size: 1.05rem; margin-bottom: 10px; }
-        .box ul { padding-left: 18px; color: var(--ink-dim); font-size: 0.95rem; display: grid; gap: 6px; }
+        /* ---------- Product tour ---------- */
+        .tour-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; margin-bottom: 84px; }
+        .tour-row:last-child { margin-bottom: 0; }
+        .tour-row.flip .tour-text { order: 2; }
+        .tour-text .eyebrow { color: var(--coral); }
+        .tour-text h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 10px 0 14px; }
+        .tour-text p { color: var(--ink-soft); margin-bottom: 14px; }
+        .tour-text .meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink); background: var(--paper-2); display: inline-block; padding: 6px 12px; border-radius: 8px; }
+        .tour-text a.more { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--coral-dark); text-decoration: none; }
+        .tour-text a.more:hover { text-decoration: underline; }
+        .frame { border-radius: 14px; overflow: hidden; background: #111; box-shadow: 0 30px 60px rgba(35,29,21,0.28); border: 1px solid rgba(0,0,0,0.2); }
+        .frame-bar { display: flex; gap: 7px; padding: 11px 14px; background: #1d1a17; }
+        .frame-bar span { width: 10px; height: 10px; border-radius: 50%; background: #3a342d; }
+        .frame-bar span:first-child { background: #e0614f; } .frame-bar span:nth-child(2) { background: #e3a13a; } .frame-bar span:nth-child(3) { background: #4c9a72; }
+        @media (max-width: 860px) { .tour-row { grid-template-columns: 1fr; gap: 28px; } .tour-row.flip .tour-text { order: 0; } }
 
-        footer { padding: 36px 0 48px; color: var(--ink-faint); font-size: 0.9rem; }
-        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-        footer a { color: var(--ink-dim); }
+        /* ---------- Feedback loop ---------- */
+        .loop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: loop; }
+        .loop-step { background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 26px; position: relative; }
+        .loop-step .n { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral); }
+        .loop-step h3 { font-size: 1.25rem; margin: 8px 0 10px; }
+        .loop-step p { color: var(--ink-soft); font-size: 0.95rem; }
+        .loop-step .tags { margin-top: 14px; }
+        .no-ai { margin-top: 28px; display: flex; gap: 14px; align-items: center; color: var(--cream-soft); }
+        .no-ai b { color: var(--cream); }
+        .no-ai .badge { flex: none; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1.5px solid var(--marigold); color: var(--marigold); padding: 6px 10px; border-radius: 8px; }
+        @media (max-width: 860px) { .loop { grid-template-columns: 1fr; } }
+
+        /* ---------- Pilot timeline ---------- */
+        .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
+        .timeline::before { content: ""; position: absolute; top: 22px; left: 6%; right: 6%; height: 2px; background: repeating-linear-gradient(90deg, var(--paper-line) 0 10px, transparent 10px 18px); }
+        .tl { position: relative; text-align: left; }
+        .tl .dot { width: 44px; height: 44px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; display: grid; place-items: center; position: relative; z-index: 1; box-shadow: 0 0 0 6px var(--paper); }
+        .tl h3 { font-size: 1.08rem; margin: 18px 0 8px; }
+        .tl p { color: var(--ink-soft); font-size: 0.93rem; }
+        @media (max-width: 900px) { .timeline { grid-template-columns: 1fr; gap: 26px; } .timeline::before { display: none; } .tl { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; } .tl .dot { grid-row: span 2; } .tl h3 { margin: 6px 0 4px; } }
+
+        /* ---------- Data ---------- */
+        .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .data-card { border-radius: var(--radius); padding: 26px; background: var(--night-2); border: 1px solid rgba(255,255,255,0.08); }
+        .data-card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .data-card ul { list-style: none; display: grid; gap: 9px; color: var(--cream-soft); font-size: 0.95rem; }
+        .data-card li { padding-left: 24px; position: relative; }
+        .data-card.keep li::before { content: "✓"; position: absolute; left: 0; color: #6fc49a; font-weight: 700; }
+        .data-card.never li::before { content: "✕"; position: absolute; left: 0; color: #f07a66; font-weight: 700; }
+        .data-card.who li::before { content: "•"; position: absolute; left: 4px; color: var(--marigold); font-weight: 700; }
+        @media (max-width: 860px) { .data-grid { grid-template-columns: 1fr; } }
+
+        /* ---------- FAQ ---------- */
+        .faq { max-width: 820px; }
+        .faq details { border-bottom: 1.5px solid var(--paper-line); padding: 20px 0; }
+        .faq summary { cursor: pointer; list-style: none; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; display: flex; justify-content: space-between; gap: 20px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-family: var(--font-body); color: var(--coral); font-weight: 500; font-size: 1.5rem; line-height: 1; }
+        .faq details[open] summary::after { content: "–"; }
+        .faq details p { color: var(--ink-soft); margin-top: 10px; max-width: 700px; }
+
+        /* ---------- Closing ---------- */
+        .closing { text-align: center; padding: 100px 0; }
+        .closing h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); max-width: 760px; margin: 14px auto 18px; }
+        .closing h2 em { font-style: italic; font-weight: 500; color: var(--marigold); }
+        .closing p { color: var(--cream-soft); max-width: 560px; margin: 0 auto; font-size: 1.08rem; }
+        .closing .hero-ctas { justify-content: center; }
+
+        footer { background: var(--night); color: var(--cream-soft); font-size: 0.9rem; padding: 34px 0 44px; border-top: 1px solid rgba(255,255,255,0.07); }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+        footer a { color: var(--cream-soft); }
+
+        /* Gentle reveal: content is visible by default; motion is added only when scripts run. */
+        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+        .js .reveal.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .btn:hover { transform: none; } }
     </style>
 </head>
 <body>
     <nav>
         <div class="wrap nav-inner">
             <a class="brand" href="/"><span class="brand-mark">উ</span>Uttoron</a>
-            <a class="nav-link" href="/">Student site</a>
+            <div class="nav-links">
+                <a href="#courses">Courses</a>
+                <a href="#feedback">Teacher feedback</a>
+                <a href="#pilot">How a pilot works</a>
+                <a href="#faq">Questions</a>
+                <a class="btn btn-primary" href="/">Student site</a>
+            </div>
         </div>
     </nav>
 
-    <header class="hero">
-        <div class="wrap">
-            <span class="eyebrow">For partner organisations</span>
-            <h1>Workplace skills for students who <em>can’t reach a classroom.</em></h1>
-            <p class="lede">Uttoron is a free online programme that teaches typing, spreadsheets, data accuracy and presentations to young people in Bangladesh. Students learn on shared computers at a centre or from home, and volunteer teachers review their work and leave feedback the student can act on.</p>
-            <div class="partner-line">
-                <img src="/webapp/assets/aim-initiative-foundation-logo.png" alt="AIM Initiative Foundation logo">
-                <span>Running now with <strong>AIM Initiative Foundation</strong>, through its Project Learn to Be programme.</span>
+    <!-- HERO -->
+    <header class="hero dark">
+        <div class="wrap hero-grid">
+            <div>
+                <span class="eyebrow">For partner organisations</span>
+                <h1>Workplace skills for students who <em>can’t reach a classroom.</em></h1>
+                <p class="lede">Uttoron is a free online programme that teaches typing, spreadsheets, data accuracy and presentations to young people in Bangladesh. Students learn on shared computers or from home, and real teachers review their work.</p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="#pilot">See how a pilot works</a>
+                    <a class="btn btn-ghost" href="/webapp/spreadsheet-lesson.html">Try a lesson yourself</a>
+                </div>
+            </div>
+            <div class="passport reveal" aria-label="Illustration of a student's skills passport with course stamps">
+                <div class="passport-top"><span>Skills Passport</span><span>UT-0000</span></div>
+                <h3>Four courses, four stamps</h3>
+                <div class="stamps">
+                    <div class="stamp"><div><b>Typing</b>Earned</div></div>
+                    <div class="stamp"><div><b>Spreadsheets</b>Earned</div></div>
+                    <div class="stamp"><div><b>Data accuracy</b>Earned</div></div>
+                    <div class="stamp"><div><b>Presentations</b>In progress</div></div>
+                </div>
+                <div class="feedback-note">
+                    <div class="who">Teacher feedback</div>
+                    <span class="tag pos">Clear, logical flow</span>
+                    <span class="tag con">Felt rushed</span>
+                </div>
             </div>
         </div>
     </header>
 
+    <!-- PROOF -->
+    <div class="proof">
+        <div class="wrap proof-grid">
+            <div class="partner">
+                <img src="/webapp/assets/aim-initiative-foundation-logo.png" alt="AIM Initiative Foundation logo">
+                <div><small>Running now with</small><strong>AIM Initiative Foundation</strong><br><span style="color:var(--cream-soft);font-size:0.9rem;">through Project Learn to Be</span></div>
+            </div>
+            <div class="stat"><div class="num">50</div><p>students in the current web pilot</p></div>
+            <div class="stat"><div class="num">200</div><p>students agreed for the pilot by April 2027</p></div>
+            <div class="stat"><div class="num">৳0</div><p>for students and partners during the pilot</p></div>
+        </div>
+    </div>
+
+    <!-- STORY -->
     <section>
-        <div class="wrap">
-            <span class="eyebrow">Why it exists</span>
-            <h2>The barrier was the bus fare, not the students.</h2>
-            <p>Uttoron started when Project Learn to Be found that many of its students were missing classes because they couldn’t pay to travel to them, and that students who finished school rarely went on to further training. Uttoron brings the lessons to wherever a student can reach a computer, and keeps their teacher in the loop.</p>
-            <div class="facts">
-                <div class="fact"><div class="num">50</div><p>students in the current web pilot with AIM Initiative Foundation</p></div>
-                <div class="fact"><div class="num">200</div><p>students the pilot is agreed to reach by April 2027</p></div>
-                <div class="fact"><div class="num">Free</div><p>for students and partner organisations during the pilot</p></div>
+        <div class="wrap story-grid">
+            <div class="reveal">
+                <span class="eyebrow">Why Uttoron exists</span>
+                <h2>The barrier was the bus fare, not the students.</h2>
+                <p>Project Learn to Be found that many of its students were missing classes because they couldn’t pay to travel to them, and that students who finished school rarely went on to further training.</p>
+                <p>Uttoron brings the lessons to wherever a student can reach a computer, and keeps their teacher close to their work, even when they can’t be in the same room.</p>
+            </div>
+            <div class="ticket reveal" aria-hidden="true">
+                <div class="ticket-head"><span>Bus ticket</span><span>One way</span></div>
+                <div class="ticket-row"><span>From</span><span>Home</span></div>
+                <div class="ticket-row"><span>To</span><span>Learning centre</span></div>
+                <div class="ticket-row"><span>Fare</span><span>Not affordable</span></div>
+                <div class="ticket-stamp">MISSED CLASS</div>
             </div>
         </div>
     </section>
 
-    <section>
+    <!-- AUDIENCE -->
+    <section class="dark">
         <div class="wrap">
-            <span class="eyebrow">What students learn</span>
-            <h2>Four courses open now</h2>
-            <p>Each course mixes practice on the page with real work: students repeat each step in real software, and send their work to a teacher at set checkpoints.</p>
-            <div class="courses">
-                <div class="course"><span class="tag">Course 01</span><h3>Keyboard &amp; Typing</h3><p>Sessions set by grade band, a finger-placement keyboard, and a timed check at the end of each session that goes to the teacher.</p><a href="/webapp/typing-lesson.html">See the course →</a></div>
-                <div class="course"><span class="tag">Course 02</span><h3>Spreadsheet Basics</h3><p>Guided steps on a live grid: entering data, SUM, AVERAGE, MAX and MIN, each checked against what the student typed.</p><a href="/webapp/spreadsheet-lesson.html">See the course →</a></div>
-                <div class="course"><span class="tag">Course 03</span><h3>Data Accuracy</h3><p>Four lessons and a capstone set in a records office: invoices in taka, attendance sheets and stock logs with errors to find, fix and report.</p><a href="/webapp/data-accuracy.html">See the course →</a></div>
-                <div class="course"><span class="tag">Course 04</span><h3>Presentation Skills</h3><p>13 lessons on a PowerPoint simulator, then the same steps in real PowerPoint, ending in a recorded presentation reviewed by a teacher.</p><a href="/webapp/presentation-skills.html">See the course →</a></div>
+            <div class="section-head reveal">
+                <span class="eyebrow">Who it’s for</span>
+                <h2>One platform, three people it has to work for</h2>
+            </div>
+            <div class="audience">
+                <div class="aud reveal">
+                    <div class="icon" style="background:rgba(46,125,91,0.25);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7fd1a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h6"/></svg></div>
+                    <h3>Students</h3>
+                    <ul><li>A passport made from a nickname and a 4-digit PIN, with no email or phone</li><li>Practice on the page, then the same task in real software</li><li>Stamps and teacher feedback they can see grow</li></ul>
+                </div>
+                <div class="aud reveal">
+                    <div class="icon" style="background:rgba(227,161,58,0.22);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0bf6c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                    <h3>Volunteer teachers</h3>
+                    <ul><li>One review queue for every student’s submissions</li><li>A fixed set of feedback tags, so reviewing is quick and consistent</li><li>Each student’s first and latest work side by side</li></ul>
+                </div>
+                <div class="aud reveal">
+                    <div class="icon" style="background:rgba(217,69,47,0.22);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f3907f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div>
+                    <h3>Your organisation</h3>
+                    <ul><li>Reach students who can’t travel to your centre</li><li>A clear view of each student’s progress</li><li>Free throughout the pilot</li></ul>
+                </div>
             </div>
         </div>
     </section>
 
-    <section>
+    <!-- PRODUCT TOUR -->
+    <section id="courses">
         <div class="wrap">
-            <span class="eyebrow">How teachers give feedback</span>
-            <h2>Fast for one volunteer, clear for the student</h2>
-            <p>At each checkpoint a student sends in their work: a typing result, a slide deck or a recording. The teacher picks from a fixed set of feedback tags and can add a short comment. The student sees it on their passport, and the teacher sees whether the same point improves on the next piece of work. There is no AI marking: every piece of feedback comes from a person.</p>
-            <div class="feedback-demo">
-                <div class="label">Some of the tags teachers choose from</div>
-                <div class="chips">
-                    <span class="chip pos">Clear, logical flow</span>
-                    <span class="chip con">Felt rushed</span>
-                    <span class="chip pos">Confident, varied tone</span>
-                    <span class="chip con">Noticeable filler words</span>
-                    <span class="chip pos">Strong accuracy at this speed</span>
-                    <span class="chip con">Rushes and loses accuracy under speed</span>
-                    <span class="chip pos">Clear improvement since last attempt</span>
+            <div class="section-head reveal">
+                <span class="eyebrow">What students learn</span>
+                <h2>Four courses open now, built around real office work</h2>
+                <p>Each course is practice on the page first, then the same step in real software. These are screens from the live courses.</p>
+            </div>
+
+            <div class="tour-row">
+                <div class="tour-text reveal">
+                    <span class="eyebrow">Course 01 · Keyboard &amp; Typing</span>
+                    <h3>Typing that starts with where the fingers go</h3>
+                    <p>Sessions are set by grade band. A colour-coded keyboard shows which finger to use for each key, and every session ends with a timed check that goes to the teacher.</p>
+                    <span class="meta">Grade 4–5 and Grade 6–9 paths</span>
                 </div>
-                <p class="note">Green tags note what went well, amber tags note what to work on next.</p>
+                <div class="frame reveal"><div class="frame-bar"><span></span><span></span><span></span></div><img src="/webapp/assets/shot-typing.jpg" alt="Typing lesson with a practice sentence, a finger-placement guide and a colour-coded keyboard" loading="lazy" width="900" height="545"></div>
+            </div>
+
+            <div class="tour-row flip">
+                <div class="tour-text reveal">
+                    <span class="eyebrow">Course 03 · Data Accuracy</span>
+                    <h3>A day in a records office</h3>
+                    <p>Four lessons and a capstone. Students inspect invoices in taka, attendance sheets and stock logs, flag the planted errors, fix them, validate the batch and submit a quality report.</p>
+                    <span class="meta">4 lessons · capstone with an 80% pass mark</span>
+                    <br><a class="more" href="/webapp/data-accuracy.html">See the course →</a>
+                </div>
+                <div class="frame reveal"><div class="frame-bar"><span></span><span></span><span></span></div><img src="/webapp/assets/shot-records.jpg" alt="Data accuracy capstone showing invoice records with a Flag as error button" loading="lazy" width="900" height="478"></div>
+            </div>
+
+            <div class="tour-row">
+                <div class="tour-text reveal">
+                    <span class="eyebrow">Course 04 · Presentation Skills</span>
+                    <h3>PowerPoint, practised before it’s real</h3>
+                    <p>A built-in PowerPoint simulator walks students through each step. Then they do it in real PowerPoint, and finish by recording a 2–4 minute talk that a teacher reviews.</p>
+                    <span class="meta">13 lessons · 3 teacher checkpoints</span>
+                    <br><a class="more" href="/webapp/presentation-skills.html">See the course →</a>
+                </div>
+                <div class="frame reveal"><div class="frame-bar"><span></span><span></span><span></span></div><img src="/webapp/assets/shot-powerpoint.jpg" alt="PowerPoint simulator start screen with blank presentation and template choices" loading="lazy" width="900" height="411"></div>
+            </div>
+
+            <div class="tour-row flip">
+                <div class="tour-text reveal">
+                    <span class="eyebrow">Course 02 · Spreadsheet Basics</span>
+                    <h3>Formulas on a live grid</h3>
+                    <p>Students enter data and build SUM, AVERAGE, MAX and MIN on a working spreadsheet. Each step is checked against what they actually typed.</p>
+                    <a class="more" href="/webapp/spreadsheet-lesson.html">Try it now, no account needed →</a>
+                </div>
+                <div class="frame reveal" style="background:var(--paper-2);padding:28px;">
+                    <table style="width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:0.92rem;background:#fffdf7;border-radius:10px;overflow:hidden;" aria-label="Example spreadsheet with a SUM formula">
+                        <tr style="background:var(--paper);color:var(--ink-soft);"><th style="padding:8px;border:1px solid var(--paper-line);width:40px;"></th><th style="padding:8px;border:1px solid var(--paper-line);">A</th><th style="padding:8px;border:1px solid var(--paper-line);">B</th></tr>
+                        <tr><td style="padding:8px;border:1px solid var(--paper-line);color:var(--ink-soft);text-align:center;">1</td><td style="padding:8px;border:1px solid var(--paper-line);text-align:right;">10</td><td style="padding:8px;border:1px solid var(--paper-line);"></td></tr>
+                        <tr><td style="padding:8px;border:1px solid var(--paper-line);color:var(--ink-soft);text-align:center;">2</td><td style="padding:8px;border:1px solid var(--paper-line);text-align:right;">20</td><td style="padding:8px;border:1px solid var(--paper-line);"></td></tr>
+                        <tr><td style="padding:8px;border:1px solid var(--paper-line);color:var(--ink-soft);text-align:center;">3</td><td style="padding:8px;border:1px solid var(--paper-line);text-align:right;">30</td><td style="padding:8px;border:1px solid var(--paper-line);"></td></tr>
+                        <tr><td style="padding:8px;border:1px solid var(--paper-line);color:var(--ink-soft);text-align:center;">4</td><td style="padding:8px;border:2px solid var(--coral);text-align:right;font-weight:600;">60</td><td style="padding:8px;border:1px solid var(--paper-line);color:var(--ink-soft);">=SUM(A1:A3)</td></tr>
+                    </table>
+                    <p style="margin-top:14px;font-size:0.9rem;color:var(--teal);font-weight:600;">✓ Correct! You can proceed.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section>
+    <!-- FEEDBACK LOOP -->
+    <section class="dark" id="feedback">
         <div class="wrap">
-            <span class="eyebrow">How a pilot works</span>
-            <h2>What working together looks like</h2>
-            <ol class="steps">
-                <li><h3>We talk about your students</h3><p>Their ages, the devices they can use, and which skills matter most for the work open to them.</p></li>
-                <li><h3>Your teachers get reviewer accounts</h3><p>Volunteer teachers sign in to a review queue where they see their students’ submissions and leave feedback.</p></li>
-                <li><h3>Students make a passport</h3><p>A nickname and a 4-digit PIN, with no email or phone number needed. Several students can share one computer, and a passport works on any device.</p></li>
-                <li><h3>Classes run at your centre or from home</h3><p>If the connection drops during typing practice, results are saved on the device and sent when the internet comes back.</p></li>
-                <li><h3>You see how students are doing</h3><p>Progress for each student, and the feedback they’ve received, in one place for your team.</p></li>
-            </ol>
+            <div class="section-head reveal">
+                <span class="eyebrow">How teachers give feedback</span>
+                <h2>Fast for one volunteer, clear for the student</h2>
+                <p>Most online courses stop at an auto-graded quiz. Uttoron puts a person back in the loop at the moments that matter.</p>
+            </div>
+            <div class="loop">
+                <div class="loop-step reveal">
+                    <span class="n">Step 1</span>
+                    <h3>The student sends in real work</h3>
+                    <p>A timed typing result, a slide deck, or a recording of their presentation.</p>
+                </div>
+                <div class="loop-step reveal">
+                    <span class="n">Step 2</span>
+                    <h3>A teacher tags it</h3>
+                    <p>They choose from a fixed set of tags and can add a short comment.</p>
+                    <div class="tags"><span class="tag pos">Confident, varied tone</span> <span class="tag con">Noticeable filler words</span> <span class="tag pos">Strong accuracy at this speed</span></div>
+                </div>
+                <div class="loop-step reveal">
+                    <span class="n">Step 3</span>
+                    <h3>Both see what changed</h3>
+                    <p>The student sees the feedback on their passport. Next time, the teacher sees whether that same point improved.</p>
+                    <div class="tags"><span class="tag pos">Clear improvement since last attempt</span></div>
+                </div>
+            </div>
+            <div class="no-ai reveal"><span class="badge">No AI marking</span><span><b>Every piece of feedback comes from a person.</b> The platform only keeps track of it.</span></div>
         </div>
     </section>
 
-    <section>
+    <!-- PILOT -->
+    <section id="pilot">
         <div class="wrap">
-            <span class="eyebrow">Students’ data</span>
-            <h2>Built for working with children</h2>
-            <div class="two-col">
-                <div class="box">
-                    <h3>What we keep</h3>
-                    <ul>
-                        <li>Passport number, nickname and avatar</li>
-                        <li>Lesson progress and typing results</li>
-                        <li>Work students send for feedback, and the feedback given</li>
-                        <li>PINs only in scrambled form, so no one can read them</li>
-                    </ul>
-                </div>
-                <div class="box">
-                    <h3>What we never ask for</h3>
-                    <ul>
-                        <li>Email, phone number, surname or home address</li>
-                        <li>Any payment from students</li>
-                    </ul>
-                    <h3 style="margin-top:16px;">Who can see it</h3>
-                    <ul>
-                        <li>The student’s teachers and reviewers, and the Uttoron team</li>
-                        <li>Submitted files are kept private and opened only through short-lived links</li>
-                    </ul>
-                </div>
+            <div class="section-head reveal">
+                <span class="eyebrow">How a pilot works</span>
+                <h2>What working together looks like</h2>
+            </div>
+            <div class="timeline">
+                <div class="tl reveal"><div class="dot">1</div><h3>We talk about your students</h3><p>Their ages, the devices they can use, and the skills that matter for the work open to them.</p></div>
+                <div class="tl reveal"><div class="dot">2</div><h3>Teachers get reviewer accounts</h3><p>Your volunteer teachers sign in to a review queue for their students’ work.</p></div>
+                <div class="tl reveal"><div class="dot">3</div><h3>Students make passports</h3><p>A nickname and a PIN. Several students can share one computer, and a passport works on any device.</p></div>
+                <div class="tl reveal"><div class="dot">4</div><h3>Classes run</h3><p>At your centre or from home. Typing results are saved on the device if the connection drops.</p></div>
+                <div class="tl reveal"><div class="dot">5</div><h3>You see progress</h3><p>Each student’s progress and the feedback they’ve received, in one place.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="dark">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">Students’ data</span>
+                <h2>Built for working with children</h2>
+                <p>Uttoron collects as little as it can, and keeps students’ work private to the people teaching them.</p>
+            </div>
+            <div class="data-grid">
+                <div class="data-card keep reveal"><h3>What we keep</h3><ul><li>Passport number, nickname and avatar</li><li>Lesson progress and typing results</li><li>Work sent for feedback, and the feedback given</li><li>PINs only in scrambled form</li></ul></div>
+                <div class="data-card never reveal"><h3>What we never ask for</h3><ul><li>Email or phone number</li><li>Surname or home address</li><li>Any payment from students</li></ul></div>
+                <div class="data-card who reveal"><h3>Who can see it</h3><ul><li>The student’s teachers and reviewers</li><li>The Uttoron team</li><li>Submitted files stay private and open only through short-lived links</li></ul></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <span class="eyebrow">Questions partners ask</span>
+                <h2>Before you decide</h2>
+            </div>
+            <div class="faq">
+                <details><summary>What does it cost?</summary><p>Nothing during the pilot, for your organisation or your students.</p></details>
+                <details><summary>What devices do students need?</summary><p>Any computer or phone with a web browser. Nothing to install. Students can share computers, because each one signs in with their own passport.</p></details>
+                <details><summary>What if the internet is unreliable?</summary><p>Pages need a connection to load. During typing practice, results are saved on the device if the connection drops and sent automatically when it comes back.</p></details>
+                <details><summary>What language are the lessons in?</summary><p>English today. Examples use Bangladeshi names, workplaces and taka, so the tasks feel familiar.</p></details>
+                <details><summary>What do our teachers need to do?</summary><p>Review students’ work at the checkpoints in each course. The fixed feedback tags keep each review short, and they can add a comment when a student needs more.</p></details>
+                <details><summary>Can students who started at one centre carry on at home?</summary><p>Yes. A passport is a number and a PIN, so a student can sign in on any device and their progress follows them.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section class="dark closing">
+        <div class="wrap">
+            <span class="eyebrow">Next step</span>
+            <h2>Bring Uttoron to <em>your students.</em></h2>
+            <p>Try a lesson the way a student would, then see how a pilot with your organisation would run.</p>
+            <div class="hero-ctas">
+                <a class="btn btn-primary" href="/webapp/spreadsheet-lesson.html">Try a lesson</a>
+                <a class="btn btn-ghost" href="#pilot">How a pilot works</a>
             </div>
         </div>
     </section>
@@ -210,5 +469,16 @@
             <a href="/">Go to the student site</a>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+            document.documentElement.classList.add('js');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+        })();
+    </script>
 </body>
 </html>
