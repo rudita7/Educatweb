@@ -389,6 +389,9 @@
            Continuous marquee instead of a static row so this section isn't dead weight
            visually — two copies of the chip list scroll seamlessly, pausing on hover. */
         .trusted-strip { text-align: center; }
+        .partner-line { display: inline-flex; align-items: center; gap: 14px; margin-top: 14px; color: var(--ink-dim); font-size: 1rem; }
+        .partner-line img { height: 44px; width: auto; border-radius: 8px; background: #fff; padding: 4px; }
+        .partner-line strong { color: var(--ink); }
         .trusted-strip .label {
             font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
             color: var(--ink-faint); margin-bottom: 20px;
@@ -600,7 +603,6 @@
                 <a href="#" id="navHomeLink">Home</a>
                 <a href="#" id="navLessonsLink">Lessons</a>
                 <a href="#" id="navSignupLink">Sign Up</a>
-                <a href="/webapp/analytics.html">📊 Analytics</a>
             </div>
             <div class="nav-actions">
                 <button class="nav-btn" id="navAuthBtn">Sign in</button>
@@ -616,11 +618,10 @@
                 <div class="hero-copy">
                     <span class="eyebrow-pill"><span class="dot"></span>Skills Passport</span>
                     <h1>Build your future,<br /><em>one stamp at a time.</em></h1>
-                    <p class="lede">Complete lessons in Office &amp; Data and Digital Presence to earn stamps. No email needed — works on any device.</p>
+                    <p class="lede">Free, hands-on lessons in typing, spreadsheets, data accuracy and presentations, with real feedback from teachers. No email needed, and it works on any device.</p>
                     <div class="hero-ctas">
                         <button class="btn btn-primary" id="heroSignupBtn">Get your passport</button>
                         <button class="btn btn-secondary" id="heroSigninBtn">I already have one</button>
-                        <a href="/webapp/analytics.html" class="btn btn-secondary">📊 Analytics</a>
                     </div>
                     <div class="ticket">
                         <div>
@@ -631,7 +632,7 @@
                 </div>
                 <div class="hero-passport reveal">
                     <div class="ptitle">✦ Skills Passport · Preview</div>
-                    <h3>8 stamps across 2 tracks</h3>
+                    <h3>Earn a stamp for every course you finish</h3>
                     <div class="stamp-row">
                         <div class="stamp earned"><span class="stamp-icon">📊</span>DATA</div>
                         <div class="stamp locked"><span class="stamp-icon">💬</span>COMMS</div>
@@ -642,24 +643,12 @@
             </div>
         </section>
 
-        <!-- ================= NEW SECTION — placeholder, please review copy ================= -->
-        <!-- Generic category chips only (no real org names invented). Replace with real partner/school names or logos once confirmed. -->
         <section class="trusted-strip reveal">
             <div class="wrap">
-                <div class="label">Built for programs like</div>
-                <div class="trusted-row">
-                    <div class="trusted-track">
-                        <span class="trusted-chip">Community Learning Center</span>
-                        <span class="trusted-chip">Youth Skills Program</span>
-                        <span class="trusted-chip">Local NGO Partner</span>
-                        <span class="trusted-chip">After-School Initiative</span>
-                        <span class="trusted-chip">Digital Literacy Drive</span>
-                        <span class="trusted-chip" aria-hidden="true">Community Learning Center</span>
-                        <span class="trusted-chip" aria-hidden="true">Youth Skills Program</span>
-                        <span class="trusted-chip" aria-hidden="true">Local NGO Partner</span>
-                        <span class="trusted-chip" aria-hidden="true">After-School Initiative</span>
-                        <span class="trusted-chip" aria-hidden="true">Digital Literacy Drive</span>
-                    </div>
+                <div class="label">Running now with</div>
+                <div class="partner-line">
+                    <img src="/webapp/assets/aim-initiative-foundation-logo.png" alt="AIM Initiative Foundation logo">
+                    <span><strong>AIM Initiative Foundation</strong>, through its Project Learn to Be programme</span>
                 </div>
             </div>
         </section>
@@ -669,7 +658,7 @@
                 <div class="section-head reveal">
                     <span class="eyebrow-pill"><span class="dot"></span>Choose a track</span>
                     <h2>Office &amp; Data <em>or</em> Digital Presence</h2>
-                    <p>Each track has four lessons. Complete them all to earn your stamps.</p>
+                    <p>Each course is a set of short lessons. Finish a course to earn its stamp.</p>
                 </div>
                 <div class="track-selector" id="trackSelector">
                     <button class="active" data-track="office-data">📊 Office &amp; Data</button>
@@ -694,9 +683,9 @@
                     <div class="service-card reveal"><div class="icon">⌨️</div><h3>Keyboard &amp; Typing</h3><p>Build real typing speed with live finger-placement guidance.</p></div>
                     <div class="service-card reveal"><div class="icon">📊</div><h3>Spreadsheet Basics</h3><p>Learn SUM, AVERAGE, MAX and MIN inside a live spreadsheet grid.</p></div>
                     <div class="service-card reveal"><div class="icon">🧹</div><h3>Data Accuracy Lab</h3><p>Practice cleaning data and catching errors in a QA simulation.</p></div>
-                    <div class="service-card reveal"><div class="icon">🎫</div><h3>Skills Passport</h3><p>Every completed lesson earns a stamp in your personal passport.</p></div>
+                    <div class="service-card reveal"><div class="icon">🎫</div><h3>Skills Passport</h3><p>Every course you finish earns a stamp in your personal passport.</p></div>
                     <div class="service-card reveal"><div class="icon">🔑</div><h3>No Email Needed</h3><p>Sign up with just a nickname and a 4-digit PIN — nothing else.</p></div>
-                    <div class="service-card reveal"><div class="icon">📈</div><h3>Track Your Progress</h3><p>See exactly how many stamps you've earned across both tracks.</p></div>
+                    <div class="service-card reveal"><div class="icon">📈</div><h3>Track Your Progress</h3><p>See every stamp you've earned, and the feedback your teacher left on your work.</p></div>
                 </div>
             </div>
         </section>
@@ -738,13 +727,11 @@
                     </details>
                     <details class="faq-item reveal">
                         <summary>What happens if I forget my PIN?<span class="plus">+</span></summary>
-                        <div class="faq-answer">There's currently no PIN-recovery flow built yet — write it down somewhere safe.
-                            <span class="todo">TODO: replace with a real recovery process or support contact once one exists.</span>
-                        </div>
+                        <div class="faq-answer">Ask your teacher. They can set a new PIN for you. It also helps to write your passport number and PIN somewhere safe.</div>
                     </details>
                     <details class="faq-item reveal">
                         <summary>How many lessons are there?<span class="plus">+</span></summary>
-                        <div class="faq-answer">Two tracks — Office &amp; Data and Digital Presence — each with several lessons. Some are live now, more are coming soon.</div>
+                        <div class="faq-answer">Four courses are open now: Keyboard &amp; Typing, Spreadsheet Basics, Data Accuracy (four lessons and a capstone) and Presentation Skills (13 lessons). Courses on professional communication, email, CVs and career readiness are being written next.</div>
                     </details>
                     <details class="faq-item reveal">
                         <summary>Does Uttoron work on my phone?<span class="plus">+</span></summary>
@@ -752,7 +739,7 @@
                     </details>
                     <details class="faq-item reveal">
                         <summary>Is my data private?<span class="plus">+</span></summary>
-                        <div class="faq-answer">Everything is stored locally in your own browser. Nothing is sent to a server.</div>
+                        <div class="faq-answer">We keep only what Uttoron needs: your passport number, nickname, avatar, lesson progress and the work you send in for feedback. Your PIN is stored scrambled, so no one can read it. We never ask for your email, phone number, surname or address. Only your teachers, reviewers and the Uttoron team can see your progress and the work you submit. To have a student’s data removed, their teacher can ask the Uttoron team.</div>
                     </details>
                 </div>
             </div>
@@ -884,7 +871,7 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <div class="brand"><span class="brand-mark">উ</span>Uttoron</div>
-                    <p>Skills Passport for underprivileged youth. Two tracks · Eight lessons · One passport.</p>
+                    <p>Free workplace skills for young people who can’t reach a classroom. Typing · Spreadsheets · Data accuracy · Presentations.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Explore</h4>
@@ -892,7 +879,6 @@
                         <li><a href="#" id="footerHomeLink">Home</a></li>
                         <li><a href="#" id="footerLessonsLink">Lessons</a></li>
                         <li><a href="#" id="footerSignupLink">Sign Up</a></li>
-                        <li><a href="/webapp/analytics.html">Analytics</a></li>
                     </ul>
                 </div>
             </div>
@@ -902,7 +888,7 @@
             </div>
             <div class="footer-bottom">
                 <span>Uttoron — Skills Passport for underprivileged youth</span>
-                <span>Two tracks · Eight lessons · One passport</span>
+                <span>Typing · Spreadsheets · Data accuracy · Presentations</span>
             </div>
         </div>
     </footer>
@@ -947,21 +933,21 @@
                     id: 'typing',
                     title: 'Keyboard & Typing',
                     emoji: '⌨️',
-                    desc: 'Practice typing with finger placement guidance',
+                    desc: 'Grade-based typing sessions with finger-placement guidance and timed checks',
                     file: 'typing-lesson.html'
                 },
                 {
                     id: 'spreadsheet',
                     title: 'Spreadsheet Basics',
                     emoji: '📊',
-                    desc: 'Learn SUM, AVERAGE, MAX, MIN with a live grid',
+                    desc: 'Five guided steps on a live grid: SUM, AVERAGE, MAX and MIN',
                     file: 'spreadsheet-lesson.html'
                 },
                 {
                     id: 'data-accuracy',
                     title: 'Data Accuracy',
                     emoji: '🧹',
-                    desc: 'Clean data, error checking, QA simulation — includes Lessons 1-4',
+                    desc: 'Four lessons and a capstone: find, fix and validate real-looking office records',
                     file: 'data-accuracy.html'
                 }
             ]
@@ -974,7 +960,7 @@
                     id: 'presentation-skills',
                     title: 'Presentation Skills',
                     emoji: '🗣️',
-                    desc: 'Learn PowerPoint on a hands-on simulator, do it for real, and get human feedback — all 13 lessons + capstone',
+                    desc: '13 lessons on a PowerPoint simulator, then the real thing, with three teacher feedback checkpoints',
                     file: 'presentation-skills.html'
                 },
                 { id: 'comms', title: 'Professional Communication', emoji: '💬', desc: 'Etiquette, client handling', file: null },
@@ -1034,7 +1020,7 @@
             const el = $('#counterNum');
             try {
                 const data = await window.Backend.apiFetch('/api/auth/count', {});
-                if (el) { el.textContent = String(data.count).padStart(4, '0'); }
+                if (el) { el.textContent = String(data.count); }
             } catch (err) {
                 // Leave the "····" placeholder rather than showing a wrong number.
             }
@@ -1056,7 +1042,7 @@
                 const linkTarget = isClickable ? `href="/webapp/${lesson.file}"` : '';
                 html += `
                     <div class="track-card" ${!isClickable ? 'style="opacity:0.5;"' : ''}>
-                        <span class="tag">Lesson ${num}</span>
+                        <span class="tag">Course ${num}</span>
                         <h3>${lesson.emoji} ${lesson.title}</h3>
                         <p>${lesson.desc}</p>
                         <a ${linkTarget} class="${linkClass}">${linkContent}</a>
