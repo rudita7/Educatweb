@@ -34,7 +34,7 @@
         }
         html { scroll-behavior: smooth; }
         body { font-family: var(--font-body); color: var(--ink); background: var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-        img { max-width: 100%; display: block; }
+        img { max-width: 100%; height: auto; display: block; }
         a { color: inherit; }
         .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
         h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
@@ -67,7 +67,7 @@
         @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
 
         /* ---------- Hero ---------- */
-        .hero { padding: 84px 0 96px; position: relative; overflow: hidden; }
+        .hero { padding: 84px 0 120px; position: relative; overflow: hidden; }
         .hero::after { content: ""; position: absolute; right: -180px; top: -140px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(227,161,58,0.18), transparent 65%); pointer-events: none; }
         .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
         .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); margin: 18px 0 22px; }
@@ -88,7 +88,7 @@
         .stamp:nth-child(2) { color: var(--stamp-blue); transform: rotate(3deg); }
         .stamp:nth-child(3) { color: var(--coral); transform: rotate(2deg); }
         .stamp:nth-child(4) { color: #8a5a12; transform: rotate(-3deg); border-style: dashed; opacity: 0.85; }
-        .feedback-note { position: absolute; right: -26px; bottom: -34px; background: #fff7d9; color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; width: 200px; transform: rotate(4deg); box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
+        .feedback-note { position: absolute; right: -30px; bottom: -62px; background: #fff7d9; color: var(--ink); border-radius: 10px; padding: 12px 14px; font-size: 0.8rem; width: 200px; transform: rotate(4deg); box-shadow: 0 14px 30px rgba(0,0,0,0.35); }
         .feedback-note .who { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
         .tag { display: inline-block; font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; border: 1.5px solid; margin: 2px 2px 0 0; }
         .tag.pos { border-color: var(--teal); color: #1d5a40; background: rgba(46,125,91,0.1); }
@@ -110,13 +110,13 @@
         .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
         .story-grid h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 12px 0 18px; }
         .story-grid p { color: var(--ink-soft); font-size: 1.06rem; margin-bottom: 14px; }
-        .ticket { position: relative; background: #fffaf0; border-radius: 14px; padding: 26px 28px; max-width: 420px; justify-self: center; width: 100%; box-shadow: 0 20px 40px rgba(35,29,21,0.15); transform: rotate(1.5deg); }
+        .ticket { position: relative; background: #fffaf0; border-radius: 14px; padding: 26px 28px 84px; max-width: 420px; justify-self: center; width: 100%; box-shadow: 0 20px 40px rgba(35,29,21,0.15); transform: rotate(1.5deg); }
         .ticket::before, .ticket::after { content: ""; position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
         .ticket::before { left: -13px; } .ticket::after { right: -13px; }
         .ticket-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1.5px dashed var(--paper-line); padding-bottom: 12px; margin-bottom: 14px; }
         .ticket-row { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 6px 0; }
         .ticket-row span:last-child { font-family: var(--font-mono); font-weight: 600; }
-        .ticket-stamp { position: absolute; right: 26px; bottom: 22px; border: 3px solid var(--coral); color: var(--coral); font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 8px; transform: rotate(-12deg); opacity: 0.9; background: rgba(255,250,240,0.6); }
+        .ticket-stamp { position: absolute; right: 30px; bottom: 20px; border: 3px solid var(--coral); color: var(--coral); font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.12em; padding: 6px 12px; border-radius: 8px; transform: rotate(-12deg); opacity: 0.9; background: rgba(255,250,240,0.6); }
         @media (max-width: 860px) { .story-grid { grid-template-columns: 1fr; gap: 40px; } }
 
         /* ---------- Audience ---------- */
@@ -198,7 +198,7 @@
         footer a { color: var(--cream-soft); }
 
         /* Gentle reveal: content is visible by default; motion is added only when scripts run. */
-        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; }
         .js .reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .btn:hover { transform: none; } }
     </style>
