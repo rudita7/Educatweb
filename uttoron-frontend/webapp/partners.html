@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uttoron — For partner organisations</title>
+    <meta name="description" content="Uttoron is a free online workplace-skills programme for young people in Bangladesh, running with AIM Initiative Foundation. How a pilot with your organisation works." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #050505;
+            --bg-elev: #0d0d0e;
+            --ink: #F5F1E6;
+            --ink-dim: rgba(245, 241, 230, 0.72);
+            --ink-faint: rgba(245, 241, 230, 0.5);
+            --coral: #E6493C;
+            --coral-soft: #FF6B57;
+            --marigold: #E8A33D;
+            --teal: #2E7D5B;
+            --paper: #EFE7D6;
+            --paper-ink: #2a241a;
+            --line: rgba(255, 255, 255, 0.1);
+            --radius-lg: 22px;
+            --radius-md: 14px;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-serif: 'Instrument Serif', serif;
+            --font-body: 'Inter', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+        }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.2; }
+        a { color: var(--marigold); }
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+        nav { position: sticky; top: 0; z-index: 10; background: rgba(5,5,5,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+        .brand-mark { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--marigold), var(--coral)); color: #1a0f08; font-size: 1rem; }
+        .nav-link { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; }
+        .nav-link:hover { border-color: var(--marigold); }
+
+        header.hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+        .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--marigold); }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 14px 0 18px; max-width: 760px; }
+        .hero h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--coral-soft); }
+        .lede { font-size: 1.12rem; color: var(--ink-dim); max-width: 680px; }
+        .partner-line { display: flex; align-items: center; gap: 14px; margin-top: 28px; color: var(--ink-dim); }
+        .partner-line img { height: 46px; width: auto; border-radius: 8px; background: #fff; padding: 4px; }
+        .partner-line strong { color: var(--ink); }
+
+        section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+        section h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin: 10px 0 14px; }
+        section > .wrap > p { color: var(--ink-dim); max-width: 700px; }
+
+        .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 26px; }
+        .fact { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+        .fact .num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--marigold); }
+        .fact p { color: var(--ink-dim); font-size: 0.95rem; }
+
+        .courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
+        .course { background: var(--paper); color: var(--paper-ink); border-radius: var(--radius-md); padding: 22px; }
+        .course .tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5a12; }
+        .course h3 { font-size: 1.15rem; margin: 6px 0 8px; }
+        .course p { font-size: 0.93rem; }
+        .course a { color: #8a2c1f; font-weight: 600; font-size: 0.9rem; }
+
+        .steps { list-style: none; counter-reset: step; margin-top: 26px; display: grid; gap: 14px; }
+        .steps li { counter-increment: step; position: relative; padding: 18px 20px 18px 66px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); }
+        .steps li::before { content: counter(step); position: absolute; left: 20px; top: 18px; width: 30px; height: 30px; border-radius: 50%; background: var(--coral); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 0.9rem; }
+        .steps h3 { font-size: 1.02rem; margin-bottom: 4px; }
+        .steps p { color: var(--ink-dim); font-size: 0.95rem; }
+
+        .feedback-demo { margin-top: 26px; background: var(--paper); color: var(--paper-ink); border-radius: var(--radius-lg); padding: 24px; max-width: 640px; }
+        .feedback-demo .label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8a5a12; margin-bottom: 12px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { font-size: 0.85rem; padding: 6px 12px; border-radius: 999px; border: 1.5px solid; }
+        .chip.pos { border-color: #2E7D5B; color: #1d5a40; background: rgba(46,125,91,0.08); }
+        .chip.con { border-color: #b5651d; color: #7a420f; background: rgba(232,163,61,0.12); }
+        .feedback-demo .note { margin-top: 14px; font-size: 0.9rem; color: #5b513f; }
+
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 26px; }
+        .box { background: var(--bg-elev); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; }
+        .box h3 { font-size: 1.05rem; margin-bottom: 10px; }
+        .box ul { padding-left: 18px; color: var(--ink-dim); font-size: 0.95rem; display: grid; gap: 6px; }
+
+        footer { padding: 36px 0 48px; color: var(--ink-faint); font-size: 0.9rem; }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+        footer a { color: var(--ink-dim); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="wrap nav-inner">
+            <a class="brand" href="/"><span class="brand-mark">উ</span>Uttoron</a>
+            <a class="nav-link" href="/">Student site</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="wrap">
+            <span class="eyebrow">For partner organisations</span>
+            <h1>Workplace skills for students who <em>can’t reach a classroom.</em></h1>
+            <p class="lede">Uttoron is a free online programme that teaches typing, spreadsheets, data accuracy and presentations to young people in Bangladesh. Students learn on shared computers at a centre or from home, and volunteer teachers review their work and leave feedback the student can act on.</p>
+            <div class="partner-line">
+                <img src="/webapp/assets/aim-initiative-foundation-logo.png" alt="AIM Initiative Foundation logo">
+                <span>Running now with <strong>AIM Initiative Foundation</strong>, through its Project Learn to Be programme.</span>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="wrap">
+            <span class="eyebrow">Why it exists</span>
+            <h2>The barrier was the bus fare, not the students.</h2>
+            <p>Uttoron started when Project Learn to Be found that many of its students were missing classes because they couldn’t pay to travel to them, and that students who finished school rarely went on to further training. Uttoron brings the lessons to wherever a student can reach a computer, and keeps their teacher in the loop.</p>
+            <div class="facts">
+                <div class="fact"><div class="num">50</div><p>students in the current web pilot with AIM Initiative Foundation</p></div>
+                <div class="fact"><div class="num">200</div><p>students the pilot is agreed to reach by April 2027</p></div>
+                <div class="fact"><div class="num">Free</div><p>for students and partner organisations during the pilot</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <span class="eyebrow">What students learn</span>
+            <h2>Four courses open now</h2>
+            <p>Each course mixes practice on the page with real work: students repeat each step in real software, and send their work to a teacher at set checkpoints.</p>
+            <div class="courses">
+                <div class="course"><span class="tag">Course 01</span><h3>Keyboard &amp; Typing</h3><p>Sessions set by grade band, a finger-placement keyboard, and a timed check at the end of each session that goes to the teacher.</p><a href="/webapp/typing-lesson.html">See the course →</a></div>
+                <div class="course"><span class="tag">Course 02</span><h3>Spreadsheet Basics</h3><p>Guided steps on a live grid: entering data, SUM, AVERAGE, MAX and MIN, each checked against what the student typed.</p><a href="/webapp/spreadsheet-lesson.html">See the course →</a></div>
+                <div class="course"><span class="tag">Course 03</span><h3>Data Accuracy</h3><p>Four lessons and a capstone set in a records office: invoices in taka, attendance sheets and stock logs with errors to find, fix and report.</p><a href="/webapp/data-accuracy.html">See the course →</a></div>
+                <div class="course"><span class="tag">Course 04</span><h3>Presentation Skills</h3><p>13 lessons on a PowerPoint simulator, then the same steps in real PowerPoint, ending in a recorded presentation reviewed by a teacher.</p><a href="/webapp/presentation-skills.html">See the course →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <span class="eyebrow">How teachers give feedback</span>
+            <h2>Fast for one volunteer, clear for the student</h2>
+            <p>At each checkpoint a student sends in their work: a typing result, a slide deck or a recording. The teacher picks from a fixed set of feedback tags and can add a short comment. The student sees it on their passport, and the teacher sees whether the same point improves on the next piece of work. There is no AI marking: every piece of feedback comes from a person.</p>
+            <div class="feedback-demo">
+                <div class="label">Some of the tags teachers choose from</div>
+                <div class="chips">
+                    <span class="chip pos">Clear, logical flow</span>
+                    <span class="chip con">Felt rushed</span>
+                    <span class="chip pos">Confident, varied tone</span>
+                    <span class="chip con">Noticeable filler words</span>
+                    <span class="chip pos">Strong accuracy at this speed</span>
+                    <span class="chip con">Rushes and loses accuracy under speed</span>
+                    <span class="chip pos">Clear improvement since last attempt</span>
+                </div>
+                <p class="note">Green tags note what went well, amber tags note what to work on next.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <span class="eyebrow">How a pilot works</span>
+            <h2>What working together looks like</h2>
+            <ol class="steps">
+                <li><h3>We talk about your students</h3><p>Their ages, the devices they can use, and which skills matter most for the work open to them.</p></li>
+                <li><h3>Your teachers get reviewer accounts</h3><p>Volunteer teachers sign in to a review queue where they see their students’ submissions and leave feedback.</p></li>
+                <li><h3>Students make a passport</h3><p>A nickname and a 4-digit PIN, with no email or phone number needed. Several students can share one computer, and a passport works on any device.</p></li>
+                <li><h3>Classes run at your centre or from home</h3><p>If the connection drops during typing practice, results are saved on the device and sent when the internet comes back.</p></li>
+                <li><h3>You see how students are doing</h3><p>Progress for each student, and the feedback they’ve received, in one place for your team.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <span class="eyebrow">Students’ data</span>
+            <h2>Built for working with children</h2>
+            <div class="two-col">
+                <div class="box">
+                    <h3>What we keep</h3>
+                    <ul>
+                        <li>Passport number, nickname and avatar</li>
+                        <li>Lesson progress and typing results</li>
+                        <li>Work students send for feedback, and the feedback given</li>
+                        <li>PINs only in scrambled form, so no one can read them</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h3>What we never ask for</h3>
+                    <ul>
+                        <li>Email, phone number, surname or home address</li>
+                        <li>Any payment from students</li>
+                    </ul>
+                    <h3 style="margin-top:16px;">Who can see it</h3>
+                    <ul>
+                        <li>The student’s teachers and reviewers, and the Uttoron team</li>
+                        <li>Submitted files are kept private and opened only through short-lived links</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <span>Uttoron · Free workplace skills for young people in Bangladesh</span>
+            <a href="/">Go to the student site</a>
+        </div>
+    </footer>
+</body>
+</html>
